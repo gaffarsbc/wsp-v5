@@ -1,0 +1,38 @@
+{
+  "name": "wsp-strategic-advisory",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "prepare:project": "node restore-project.mjs",
+    "generate:config": "node scripts/generate-social-links.mjs",
+    "build": "npm run prepare:project && npm run generate:config && bash scripts/build-verified.sh",
+    "dev": "npm run prepare:project && npm run generate:config && WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
+    "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
+    "validate:artifact": "bash scripts/validate-artifact.sh"
+  },
+  "dependencies": {
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "0.0.50",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "type": "module",
+  "displayName": "WSP | Strategic Organizational Advisor"
+}
